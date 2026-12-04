@@ -1,55 +1,31 @@
-
 package org.communityapp.data;
 
+import java.sql.*;
 import java.util.Scanner;
 
 public class VulnerableLoginTest {
-
     public static void main(String[] args) {
-
         Scanner scanner = new Scanner(System.in);
-
-        System.out.println("=== SQL Injection Classroom Lab ===");
-
         System.out.print("Enter Username: ");
         String userInput = scanner.nextLine();
-
         System.out.print("Enter Password: ");
         String passInput = scanner.nextLine();
 
-        // Demonstration only: NEVER execute this SQL.
-        String sql = "SELECT * FROM users WHERE username = '"
-                + userInput
-                + "' AND password_hash = '"
-                + passInput + "'";
+        // ⚠️ UNSAFE CONCATENATION
+        String sql = "SELECT * FROM users WHERE username = '" + userInput + "' AND password_hash = '" + passInput + "'";
+        System.out.println("DEBUG SQL EXECUTED: " + sql);
 
-        System.out.println("\n=== SQL Injection Analysis ===");
+        try (Connection conn = DatabaseConnection.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
 
-        System.out.println("DEBUG SQL GENERATED:");
-        System.out.println(sql);
-
-        System.out.println("\nSecurity Analysis:");
-
-        if (userInput.contains("'")) {
-            System.out.println(
-                "WARNING: Username contains a SQL quote character."
-            );
-
-            System.out.println(
-                "User input may alter the structure of a concatenated SQL query."
-            );
-        } else {
-            System.out.println(
-                "No SQL quote character detected in username."
-            );
+            if (rs.next()) {
+                System.out.println("🚨 BREACH SUCCESSFUL! Logged in as: " + rs.getString("username") + " (Role: " + rs.getString("user_role") + ")");
+            } else {
+                System.out.println("Login failed.");
+            }
+        } catch (SQLException e) {
+            System.err.println("SQL Error: " + e.getMessage());
         }
-
-        System.out.println("\nLAB RESULT:");
-        System.out.println(
-            "Query construction demonstrated. "
-            + "No database query was executed."
-        );
-
-        scanner.close();
     }
 }
