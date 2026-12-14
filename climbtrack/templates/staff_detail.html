@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ person.first_name }} {{ person.last_name }} · ClimbTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>{{ person.first_name }} {{ person.last_name }}</h1><p class="muted">{{ person.job_title or "Staff member" }} · Employee record #{{ person.id }}</p></div></div>
+<div class="two-col">
+<section class="panel"><h2>Employee information</h2><dl><dt>Email</dt><dd>{{ person.email or "—" }}</dd><dt>Phone</dt><dd>{{ person.phone or "—" }}</dd><dt>Status</dt><dd>{{ "Active" if person.active else "Inactive" }}</dd></dl></section>
+<section class="panel"><h2>Qualifications & certifications</h2>
+{% for c in certs %}<div class="cert-row"><div><strong>{{ c.name }}</strong><div class="muted small">Issued: {{ c.issue_date or "Not recorded" }} · Expires: {{ c.expiry_date or "No expiry recorded" }}</div><div class="muted small">Verified by: {{ c.verified_by or "Not recorded" }}</div></div><form method="post" action="{{ url_for('delete_staff_certification', staff_id=person.id, cert_id=c.id) }}" onsubmit="return confirm('Remove this certification?')"><button class="danger small-btn">Remove</button></form></div>{% else %}<p class="muted">No certifications recorded.</p>{% endfor %}
+{% if available %}<hr><h3>Add certification</h3><form method="post" action="{{ url_for('add_staff_certification', staff_id=person.id) }}">
+<label>Certification<select name="certification_id" required>{% for c in available %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+<div class="form-grid compact"><label>Issue date<input type="date" name="issue_date"></label><label>Expiry date<input type="date" name="expiry_date"></label></div>
+<label>Verified by<input name="verified_by"></label><label>Notes<textarea name="notes" rows="2"></textarea></label><button>Add certification</button></form>{% endif %}
+</section></div>
+{% endblock %}

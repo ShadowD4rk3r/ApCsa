@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Add staff · ClimbTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Add staff member</h1><p class="muted">Create an employee record.</p></div></div>
+<form method="post" class="panel form-grid">
+<label>First name *<input name="first_name" maxlength="60" required></label><label>Last name *<input name="last_name" maxlength="60" required></label>
+<label>Email<input type="email" name="email"></label><label>Phone<input name="phone"></label><label class="full">Job title<input name="job_title" placeholder="Receptionist, climbing instructor, manager..."></label>
+<div class="full actions"><button>Save staff member</button><a class="button secondary" href="{{ url_for('staff_list') }}">Cancel</a></div>
+</form>
+{% endblock %}

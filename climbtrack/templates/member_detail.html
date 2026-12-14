@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ member.first_name }} {{ member.last_name }} · ClimbTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>{{ member.first_name }} {{ member.last_name }}</h1><p class="muted">Member record #{{ member.id }}</p></div><a class="button" href="{{ url_for('edit_member', member_id=member.id) }}">Edit member</a></div>
+<div class="two-col">
+<section class="panel"><h2>Member information</h2>
+<dl><dt>Email</dt><dd>{{ member.email or "—" }}</dd><dt>Phone</dt><dd>{{ member.phone or "—" }}</dd><dt>Date of birth</dt><dd>{{ member.date_of_birth or "—" }}</dd><dt>Membership</dt><dd>{{ member.membership_status }}</dd><dt>Emergency contact</dt><dd>{{ member.emergency_contact_name or "—" }} · {{ member.emergency_contact_phone or "—" }}</dd><dt>Waiver</dt><dd>{{ "Signed" if member.waiver_signed else "NOT SIGNED" }}</dd><dt>Orientation</dt><dd>{{ "Complete" if member.orientation_complete else "Incomplete" }}</dd><dt>Notes</dt><dd>{{ member.notes or "—" }}</dd></dl>
+</section>
+<section class="panel"><h2>Certifications</h2>
+{% for c in certs %}
+<div class="cert-row"><div><strong>{{ c.name }}</strong><div class="muted small">Issued: {{ c.issue_date or "Not recorded" }} · Expires: {{ c.expiry_date or "No expiry recorded" }}</div><div class="muted small">Verified by: {{ c.verified_by or "Not recorded" }}</div></div>
+<form method="post" action="{{ url_for('delete_member_certification', member_id=member.id, cert_id=c.id) }}" onsubmit="return confirm('Remove this certification?')"><button class="danger small-btn">Remove</button></form></div>
+{% else %}<p class="muted">No certifications recorded.</p>{% endfor %}
+{% if available %}
+<hr><h3>Add certification</h3>
+<form method="post" action="{{ url_for('add_member_certification', member_id=member.id) }}">
+<label>Certification<select name="certification_id" required>{% for c in available %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+<div class="form-grid compact"><label>Issue date<input type="date" name="issue_date"></label><label>Expiry date<input type="date" name="expiry_date"></label></div>
+<label>Verified by<input name="verified_by" placeholder="Staff member's name"></label><label>Notes<textarea name="notes" rows="2"></textarea></label><button>Add certification</button>
+</form>
+{% else %}<p class="muted small">All available certification types have been assigned.</p>{% endif %}
+</section></div>
+{% endblock %}

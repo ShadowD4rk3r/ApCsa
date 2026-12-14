@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · ClimbTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Reception dashboard</h1><p class="muted">Quick overview of gym records.</p></div></div>
+<div class="stats">
+  <div class="stat"><span>Total members</span><strong>{{ counts.members }}</strong><a href="{{ url_for('members') }}">View members →</a></div>
+  <div class="stat"><span>Active staff</span><strong>{{ counts.staff }}</strong><a href="{{ url_for('staff_list') }}">View staff →</a></div>
+  <div class="stat"><span>Belay certifications recorded</span><strong>{{ counts.belay }}</strong><a href="{{ url_for('members') }}">Review members →</a></div>
+  <div class="stat"><span>Unsigned waivers</span><strong>{{ counts.waivers }}</strong><a href="{{ url_for('members') }}">Review records →</a></div>
+</div>
+<div class="panel">
+  <h2>Reception shortcuts</h2>
+  <div class="actions">
+    <a class="button" href="{{ url_for('new_member') }}">＋ Add member</a>
+    <a class="button secondary" href="{{ url_for('new_staff') }}">＋ Add staff member</a>
+    <a class="button secondary" href="{{ url_for('certifications') }}">Manage certification types</a>
+  </div>
+</div>
+{% endblock %}

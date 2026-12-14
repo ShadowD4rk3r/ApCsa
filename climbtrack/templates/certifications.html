@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Certification types · ClimbTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Certification types</h1><p class="muted">Manage the qualification types that can be assigned to members and staff.</p></div></div>
+<div class="two-col">
+<section class="panel"><h2>Add a certification type</h2><form method="post"><label>Name<input name="name" maxlength="100" required placeholder="e.g. Top-Rope Belay"></label><label>Description<textarea name="description" rows="3"></textarea></label><button>Add type</button></form></section>
+<section class="panel"><h2>Available types</h2>
+{% for c in certifications %}<div class="cert-row"><div><strong>{{ c.name }}</strong><div class="muted small">{{ c.description or "No description" }}</div><div class="muted small">{{ c.member_count }} member record(s) · {{ c.staff_count }} staff record(s)</div></div>
+{% if session.get('role') == 'admin' %}<form method="post" action="{{ url_for('delete_certification', cert_id=c.id) }}" onsubmit="return confirm('Delete this unused certification type?')"><button class="danger small-btn" {% if c.member_count or c.staff_count %}disabled title="Currently assigned"{% endif %}>Delete</button></form>{% endif %}</div>{% else %}<p class="muted">No certification types.</p>{% endfor %}
+</section></div>
+{% endblock %}

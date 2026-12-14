@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Sign in · ClimbTrack{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <h1>Reception sign in</h1>
+  <form method="post">
+    <label>Username<input name="username" autocomplete="username" required></label>
+    <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+    <button>Sign in</button>
+  </form>
+  <p class="muted">First time using this database? Visit <a href="{{ url_for('setup') }}">initial setup</a>.</p>
+</div>
+{% endblock %}

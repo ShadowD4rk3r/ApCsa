@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Members · ClimbTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Members</h1><p class="muted">Search and manage member records.</p></div><a class="button" href="{{ url_for('new_member') }}">＋ Add member</a></div>
+<form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Search name, email or phone"><button>Search</button>{% if q %}<a href="{{ url_for('members') }}">Clear</a>{% endif %}</form>
+<div class="panel table-wrap">
+<table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Membership</th><th>Waiver</th><th></th></tr></thead><tbody>
+{% for m in members %}
+<tr><td><strong>{{ m.first_name }} {{ m.last_name }}</strong></td><td>{{ m.email or "—" }}</td><td>{{ m.phone or "—" }}</td><td><span class="pill">{{ m.membership_status }}</span></td><td>{{ "Signed" if m.waiver_signed else "Missing" }}</td><td><a href="{{ url_for('member_detail', member_id=m.id) }}">Open →</a></td></tr>
+{% else %}<tr><td colspan="6" class="empty">No members found.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

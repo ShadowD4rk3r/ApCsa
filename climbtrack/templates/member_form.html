@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if member else "Add" }} member · ClimbTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>{{ "Edit member" if member else "Add a member" }}</h1><p class="muted">Enter the member's contact and safety information.</p></div></div>
+<form method="post" class="panel form-grid">
+  <label>First name *<input name="first_name" maxlength="60" required value="{{ member.first_name if member else '' }}"></label>
+  <label>Last name *<input name="last_name" maxlength="60" required value="{{ member.last_name if member else '' }}"></label>
+  <label>Email<input type="email" name="email" value="{{ member.email if member else '' }}"></label>
+  <label>Phone<input name="phone" value="{{ member.phone if member else '' }}"></label>
+  <label>Date of birth<input type="date" name="date_of_birth" value="{{ member.date_of_birth if member else '' }}"></label>
+  <label>Membership status<select name="membership_status">{% for s in ["Active","Inactive","Suspended"] %}<option {% if member and member.membership_status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
+  <label>Emergency contact name<input name="emergency_contact_name" value="{{ member.emergency_contact_name if member else '' }}"></label>
+  <label>Emergency contact phone<input name="emergency_contact_phone" value="{{ member.emergency_contact_phone if member else '' }}"></label>
+  <label class="check"><input type="checkbox" name="waiver_signed" {% if member and member.waiver_signed %}checked{% endif %}> Liability waiver signed</label>
+  <label class="check"><input type="checkbox" name="orientation_complete" {% if member and member.orientation_complete %}checked{% endif %}> Gym orientation completed</label>
+  <label class="full">Notes<textarea name="notes" rows="4">{{ member.notes if member else '' }}</textarea></label>
+  <div class="full actions"><button>Save member</button><a class="button secondary" href="{{ url_for('members') }}">Cancel</a></div>
+</form>
+{% endblock %}

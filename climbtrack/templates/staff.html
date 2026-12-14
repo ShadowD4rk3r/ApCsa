@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Staff · ClimbTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Staff</h1><p class="muted">Employee records and qualifications.</p></div><a class="button" href="{{ url_for('new_staff') }}">＋ Add staff member</a></div>
+<div class="panel table-wrap"><table><thead><tr><th>Name</th><th>Job title</th><th>Email</th><th>Phone</th><th>Status</th><th></th></tr></thead><tbody>
+{% for p in staff %}<tr><td><strong>{{ p.first_name }} {{ p.last_name }}</strong></td><td>{{ p.job_title or "—" }}</td><td>{{ p.email or "—" }}</td><td>{{ p.phone or "—" }}</td><td>{{ "Active" if p.active else "Inactive" }}</td><td><a href="{{ url_for('staff_detail', staff_id=p.id) }}">Open →</a></td></tr>
+{% else %}<tr><td colspan="6" class="empty">No staff records yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
